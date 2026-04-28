@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fake Review Detector</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#1d2671,#c33764);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+.container{
+    background:white;
+    width:700px;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h1{
+    color:#222;
+    margin-bottom:10px;
+}
+
+p{
+    color:gray;
+    margin-bottom:20px;
+}
+
+textarea{
+    width:100%;
+    height:140px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    padding:12px;
+    font-size:16px;
+    resize:none;
+    box-sizing:border-box;
+}
+
+select{
+    padding:10px;
+    width:100%;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    margin-top:20px;
+    background:#1d2671;
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#c33764;
+}
+
+.result{
+    margin-top:25px;
+    padding:15px;
+    border-radius:10px;
+    background:#f4f4f4;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.history-box{
+    background:#f4f4f4;
+    padding:12px;
+    margin-top:10px;
+    border-radius:10px;
+    text-align:left;
+}
+
+hr{
+    margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛒 Fake Review Detection</h1>
+<p>AI Based Intelligent Review Analyzer</p>
+
+<h3>Total Reviews: {{ total or 0 }}</h3>
+<h3 style="color:red;">Fake Reviews: {{ fake_count or 0 }}</h3>
+<h3 style="color:green;">Real Reviews: {{ real_count or 0 }}</h3>
+
+<hr>
+
+<form action="/predict" method="post">
+
+<textarea name="review" placeholder="Write customer review here..." required></textarea>
+
+<br><br>
+
+<select name="rating" required>
+    <option value="">Select Rating</option>
+    <option value="1">1 Star ⭐</option>
+    <option value="2">2 Stars ⭐⭐</option>
+    <option value="3">3 Stars ⭐⭐⭐</option>
+    <option value="4">4 Stars ⭐⭐⭐⭐</option>
+    <option value="5">5 Stars ⭐⭐⭐⭐⭐</option>
+</select>
+
+<br>
+
+<button type="submit">Analyze Review</button>
+
+</form>
+
+{% if prediction %}
+<div class="result" style="color: {{ color }};">
+
+Prediction: {{ prediction|upper }}
+
+<br><br>
+
+Confidence: {{ confidence }} %
+
+<br><br>
+
+Suspicious Rating Pattern: {{ suspicious }}
+
+</div>
+{% endif %}
+
+{% if history %}
+<hr>
+
+<h2>Recent Checks</h2>
+
+{% for item in history[:5] %}
+<div class="history-box">
+
+{{ item[1] }}
+
+<br><br>
+
+<b>{{ item[3]|upper }}</b> ({{ item[4] }}%)
+
+</div>
+{% endfor %}
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

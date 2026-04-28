@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<style>
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#1d2671,#c33764);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+.box{
+background:white;
+padding:35px;
+width:350px;
+border-radius:15px;
+text-align:center;
+}
+input{
+width:90%;
+padding:12px;
+margin:10px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+button{
+padding:12px 25px;
+background:#c33764;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+a{
+text-decoration:none;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Register</h2>
+
+<form method="post">
+<input type="text" name="username" placeholder="Username" required>
+<input type="password" name="password" placeholder="Password" required>
+<button type="submit">Register</button>
+</form>
+
+<p>Already User? <a href="/login">Login</a></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+
+<style>
+body{
+font-family:Arial;
+margin:0;
+padding:30px;
+background:#f4f4f4;
+min-height:100vh;
+}
+
+.container{
+background:white;
+padding:30px;
+padding-bottom:50px;
+border-radius:15px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+max-width:1400px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+}
+
+h2{
+margin-top:40px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+th{
+background:#1d2671;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f9f9f9;
+}
+
+.chart-box{
+width:80%;
+margin:30px auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🛡️ Admin Dashboard</h1>
+
+<div class="chart-box">
+<canvas id="pieChart"></canvas>
+<br><br><br>
+<canvas id="barChart"></canvas>
+</div>
+
+<h2>Registered Users</h2>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Username</th>
+</tr>
+
+{% for user in users %}
+<tr>
+<td>{{ user[0] }}</td>
+<td>{{ user[1] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<h2>All Reviews</h2>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Review</th>
+<th>Rating</th>
+<th>Prediction</th>
+<th>Confidence</th>
+<th>Suspicious</th>
+</tr>
+
+{% for row in reviews %}
+<tr>
+<td>{{ row[0] }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+<td>{{ row[4] }}%</td>
+<td>{{ row[5] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const fakeCount =
+{{ reviews|selectattr(3, 'equalto', 'fake')|list|length }};
+
+const realCount =
+{{ reviews|selectattr(3, 'equalto', 'real')|list|length }};
+
+new Chart(document.getElementById("pieChart"), {
+type: "pie",
+data: {
+labels: ["Fake Reviews", "Real Reviews"],
+datasets: [{
+data: [fakeCount, realCount]
+}]
+}
+});
+
+const ratings = [0,0,0,0,0];
+
+{% for row in reviews %}
+ratings[{{ row[2] }} - 1] += 1;
+{% endfor %}
+
+new Chart(document.getElementById("barChart"), {
+type: "bar",
+data: {
+labels: ["1 Star","2 Star","3 Star","4 Star","5 Star"],
+datasets: [{
+label: "Ratings Count",
+data: ratings
+}]
+}
+});
+</script>
+
+</body>
+</html>
